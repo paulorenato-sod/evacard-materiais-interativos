@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Termômetro de RH 2027 • Eva Benefícios</title>
+<meta name="claude:search" content="Diagnóstico interativo de RH para 2027 na identidade visual da Eva Benefícios. A pessoa responde 8 perguntas rápidas sobre saúde mental, jornada de 42h e 40h, benefícios, retenção e tecnologia, e recebe um score de 0 a 100 num termômetro animado com recomendações. Também chamado de quiz ou calculadora de preparo de RH, termina com um formulário de contato.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --eva-rosa:#FA688C;
+    --eva-rosa-forte:#FF698F;
+    --eva-rosa-claro:#FFB0CF;
+    --eva-rosa-suave:#FFE3F0;
+    --eva-roxo:#4E1651;
+    --eva-roxo-escuro:#25083E;
+    --eva-magenta:#A22A6E;
+    --eva-coral:#FF8C64;
+    --eva-creme:#FDFBF0;
+    --eva-branco:#FFFFFF;
+    --eva-cinza:#5a5560;
+    --eva-fonte:'Poppins', sans-serif;
+    --eva-raio:28px;
+    --eva-pill:9999px;
+    --sombra:0 14px 40px rgba(37,8,62,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:var(--eva-fonte);
+    color:var(--eva-roxo-escuro);
+    background:
+      radial-gradient(1200px 500px at 110% -10%, var(--eva-rosa-suave), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, #f2ebf4, transparent 55%),
+      var(--eva-creme);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px 16px;
+    line-height:1.5;
+  }
+  .app{
+    width:100%;
+    max-width:720px;
+    background:var(--eva-branco);
+    border-radius:var(--eva-raio);
+    box-shadow:var(--sombra);
+    overflow:hidden;
+    position:relative;
+  }
+  /* Cabeçalho */
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 26px;
+    border-bottom:1px solid #f1e9f2;
+  }
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .wordmark{font-weight:800;font-size:26px;color:var(--eva-rosa);letter-spacing:-.5px}
+  .brand .petal{width:14px;height:14px;transform:translateY(4px)}
+  .tag{
+    font-size:12px;font-weight:600;color:var(--eva-magenta);
+    background:var(--eva-rosa-suave);
+    padding:7px 14px;border-radius:var(--eva-pill);
+  }
+  /* Blocos de tela */
+  .screen{display:none;padding:34px 30px 38px;animation:fade .45s ease}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* HERO */
+  .hero{text-align:center}
+  .ivo{width:118px;height:118px;object-fit:contain;margin:4px auto 10px;display:block;filter:drop-shadow(0 10px 18px rgba(78,22,81,.18))}
+  .hero h1{font-size:30px;font-weight:800;line-height:1.15;color:var(--eva-roxo)}
+  .hero h1 b{color:var(--eva-rosa)}
+  .hero p{margin:14px auto 0;max-width:470px;color:var(--eva-cinza);font-size:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0 6px}
+  .chip{font-size:12.5px;font-weight:600;color:var(--eva-roxo);background:var(--eva-rosa-suave);padding:8px 13px;border-radius:var(--eva-pill)}
+  .meta{margin-top:18px;font-size:13px;color:var(--eva-cinza)}
+
+  /* Botões pílula */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    border:none;cursor:pointer;font-family:inherit;font-weight:700;
+    border-radius:var(--eva-pill);transition:transform .15s ease, box-shadow .2s ease, background .2s;
+    text-decoration:none;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--eva-rosa), var(--eva-magenta));
+    color:#fff;padding:16px 34px;font-size:16px;
+    box-shadow:0 10px 24px rgba(250,104,140,.4);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(250,104,140,.5)}
+  .btn-ghost{
+    background:#fff;color:var(--eva-magenta);border:2px solid var(--eva-rosa-claro);
+    padding:13px 24px;font-size:14px;
+  }
+  .btn-ghost:hover{background:var(--eva-rosa-suave)}
+  .btn-wide{width:100%;text-transform:uppercase;letter-spacing:.4px;margin-top:6px}
+  .cta-wrap{margin-top:26px}
+
+  /* QUIZ */
+  .progress-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .step-count{font-size:13px;font-weight:600;color:var(--eva-magenta)}
+  .eixo-label{font-size:13px;font-weight:600;color:var(--eva-cinza)}
+  .bar{height:10px;border-radius:var(--eva-pill);background:var(--eva-rosa-suave);overflow:hidden}
+  .bar-fill{height:100%;width:0;border-radius:var(--eva-pill);background:linear-gradient(90deg,var(--eva-rosa),var(--eva-coral));transition:width .4s ease}
+  .q-emoji{font-size:34px;margin:22px 0 8px}
+  .q-title{font-size:21px;font-weight:700;color:var(--eva-roxo);line-height:1.3}
+  .options{display:flex;flex-direction:column;gap:11px;margin-top:22px}
+  .opt{
+    text-align:left;background:var(--eva-creme);border:2px solid #efe6f0;
+    border-radius:18px;padding:15px 17px;font-size:15px;font-weight:500;color:var(--eva-roxo-escuro);
+    cursor:pointer;font-family:inherit;transition:all .16s ease;display:flex;align-items:center;gap:12px;
+  }
+  .opt:hover{border-color:var(--eva-rosa-claro);background:#fff;transform:translateX(3px)}
+  .opt.sel{border-color:var(--eva-rosa);background:var(--eva-rosa-suave)}
+  .opt .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--eva-rosa-claro);flex:0 0 auto;transition:all .16s}
+  .opt.sel .dot{border-color:var(--eva-rosa);background:var(--eva-rosa);box-shadow:inset 0 0 0 3px #fff}
+  .nav-row{display:flex;align-items:center;justify-content:space-between;margin-top:26px}
+  .link-back{background:none;border:none;color:var(--eva-cinza);font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;padding:8px}
+  .link-back:hover{color:var(--eva-magenta)}
+  .link-back[disabled]{opacity:0;pointer-events:none}
+
+  /* RESULTADO */
+  .result-top{
+    background:linear-gradient(145deg,var(--eva-roxo),var(--eva-roxo-escuro));
+    color:#fff;border-radius:24px;padding:28px 24px;text-align:center;position:relative;overflow:hidden;
+  }
+  .result-top::after{
+    content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;
+    background:radial-gradient(circle,var(--eva-rosa),transparent 70%);opacity:.45;
+  }
+  .thermo-wrap{display:flex;align-items:center;justify-content:center;gap:26px;position:relative;z-index:1}
+  .thermo{position:relative;width:54px;height:210px;display:flex;flex-direction:column;align-items:center}
+  .thermo-tube{position:relative;width:34px;flex:1;background:rgba(255,255,255,.16);border-radius:var(--eva-pill);overflow:hidden}
+  .thermo-fill{position:absolute;bottom:0;left:0;width:100%;height:0;border-radius:var(--eva-pill);
+    background:linear-gradient(180deg,var(--eva-coral),var(--eva-rosa) 55%,var(--eva-magenta));transition:height 1.1s cubic-bezier(.3,1.1,.4,1)}
+  .thermo-bulb{width:64px;height:64px;border-radius:50%;margin-top:-16px;
+    background:linear-gradient(135deg,var(--eva-rosa),var(--eva-magenta));box-shadow:0 0 0 7px rgba(255,255,255,.14)}
+  .score-side{text-align:left}
+  .score-num{font-size:52px;font-weight:800;line-height:1}
+  .score-num small{font-size:22px;font-weight:700;opacity:.7}
+  .band{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;padding:7px 15px;border-radius:var(--eva-pill);background:rgba(255,255,255,.18)}
+  .result-top p.band-desc{margin-top:12px;font-size:14.5px;opacity:.95;position:relative;z-index:1}
+
+  .rec-title{font-size:18px;font-weight:800;color:var(--eva-roxo);margin:30px 0 4px}
+  .rec-sub{font-size:14px;color:var(--eva-cinza);margin-bottom:16px}
+  .rec-card{
+    border:2px solid #f1e6f2;border-radius:20px;padding:17px 18px;margin-bottom:12px;background:#fff;
+    display:flex;gap:14px;align-items:flex-start;transition:border-color .2s}
+  .rec-card:hover{border-color:var(--eva-rosa-claro)}
+  .rec-ico{font-size:24px;flex:0 0 auto;width:44px;height:44px;border-radius:14px;background:var(--eva-rosa-suave);display:flex;align-items:center;justify-content:center}
+  .rec-body h4{font-size:15.5px;font-weight:700;color:var(--eva-magenta)}
+  .rec-body p{font-size:14px;color:var(--eva-roxo-escuro);margin-top:4px}
+  .rec-stat{display:inline-block;margin-top:9px;font-size:12px;font-weight:600;color:var(--eva-roxo);background:var(--eva-creme);border:1px solid #efe6f0;padding:5px 11px;border-radius:var(--eva-pill)}
+  .all-good{background:var(--eva-rosa-suave);border-radius:20px;padding:20px;text-align:center;font-weight:600;color:var(--eva-magenta);margin-bottom:12px}
+
+  /* FORM */
+  .form-box{background:var(--eva-creme);border-radius:24px;padding:26px 22px;margin-top:28px;border:1px solid #f1e9f2}
+  .form-box h3{font-size:20px;font-weight:800;color:var(--eva-roxo);text-align:center}
+  .form-box .lead{font-size:14px;color:var(--eva-cinza);text-align:center;margin:8px auto 20px;max-width:430px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--eva-roxo);margin-bottom:6px}
+  .field input,.field select{
+    width:100%;font-family:inherit;font-size:15px;color:var(--eva-roxo-escuro);
+    padding:13px 15px;border:2px solid #ece2ed;border-radius:14px;background:#fff;outline:none;transition:border-color .16s}
+  .field input:focus,.field select:focus{border-color:var(--eva-rosa)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .consent{font-size:12px;color:var(--eva-cinza);margin:10px 2px 16px;line-height:1.45}
+  .consent a{color:var(--eva-magenta);font-weight:600}
+  .thanks{text-align:center;padding:20px 6px}
+  .thanks .ivo{width:92px;height:92px}
+  .thanks h3{font-size:22px;font-weight:800;color:var(--eva-roxo)}
+  .thanks p{color:var(--eva-cinza);margin-top:8px}
+  .restart{text-align:center;margin-top:18px}
+
+  .footnote{text-align:center;font-size:11.5px;color:#9a8b9c;padding:16px 20px 22px}
+  @media (max-width:560px){
+    .hero h1{font-size:25px}
+    .thermo-wrap{gap:18px}
+    .score-num{font-size:42px}
+    .row2{grid-template-columns:1fr}
+    .screen{padding:26px 20px 30px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <span class="wordmark">eva</span>
+      <svg class="petal" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C7 7 5 11 9 16c3 4 9 3 11-2C18 8 16 5 12 2Z" fill="#FA688C"/>
+        <path d="M12 2c-1 6 0 10 3 14-5 1-9-2-9-7 0-3 3-6 6-7Z" fill="#4E1651"/>
+      </svg>
+    </div>
+    <span class="tag">Termômetro de RH 2027</span>
+  </div>
+
+  <!-- TELA 1 • HERO -->
+  <section class="screen active" id="screen-hero">
+    <div class="hero">
+      <img class="ivo" alt="Ivo, mascote da Eva" src="data:image/png;base64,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" onerror="this.style.display='none'">
+      <h1>Seu RH está pronto para <b>2027</b>?</h1>
+      <p>Responda 8 perguntas rápidas e descubra o quanto sua empresa está preparada para as novas regras, as expectativas do time e a virada do ano.</p>
+      <div class="chips">
+        <span class="chip">Jornada de 42h e 40h</span>
+        <span class="chip">Saúde mental e NR-1</span>
+        <span class="chip">Benefícios e retenção</span>
+      </div>
+      <div class="cta-wrap">
+        <button class="btn btn-primary" onclick="start()">Fazer meu diagnóstico</button>
+      </div>
+      <p class="meta">Leva menos de 2 minutos e o resultado sai na hora.</p>
+    </div>
+  </section>
+
+  <!-- TELA 2 • QUIZ -->
+  <section class="screen" id="screen-quiz">
+    <div class="progress-head">
+      <span class="step-count" id="stepCount">Pergunta 1 de 8</span>
+      <span class="eixo-label" id="eixoLabel"></span>
+    </div>
+    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    <div class="q-emoji" id="qEmoji"></div>
+    <h2 class="q-title" id="qTitle"></h2>
+    <div class="options" id="options"></div>
+    <div class="nav-row">
+      <button class="link-back" id="btnBack" onclick="back()">Voltar</button>
+      <span style="font-size:13px;color:#9a8b9c">Escolha uma opção</span>
+    </div>
+  </section>
+
+  <!-- TELA 3 • RESULTADO -->
+  <section class="screen" id="screen-result">
+    <div class="result-top">
+      <div class="thermo-wrap">
+        <div class="thermo">
+          <div class="thermo-tube"><div class="thermo-fill" id="thermoFill"></div></div>
+          <div class="thermo-bulb"></div>
+        </div>
+        <div class="score-side">
+          <div class="score-num"><span id="scoreNum">0</span><small>/100</small></div>
+          <span class="band" id="bandLabel">—</span>
+        </div>
+      </div>
+      <p class="band-desc" id="bandDesc"></p>
+    </div>
+
+    <h3 class="rec-title">Onde focar primeiro</h3>
+    <p class="rec-sub">Pontos de atenção do seu RH para 2027 e como a Eva ajuda nessas frentes.</p>
+    <div id="recList"></div>
+
+    <!-- FORM -->
+    <div class="form-box" id="formBox">
+      <h3>Quer um plano sob medida?</h3>
+      <p class="lead">Receba uma proposta da Eva para fechar esses pontos antes de 2027 e cuidar do seu time sem inflar a folha.</p>
+      <form id="leadForm" onsubmit="submitLead(event)">
+        <div class="field">
+          <label for="nome">Nome completo</label>
+          <input id="nome" type="text" required placeholder="Seu nome">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="fone">Telefone (WhatsApp)</label>
+            <input id="fone" type="tel" required placeholder="(00) 00000-0000">
+          </div>
+          <div class="field">
+            <label for="email">E-mail corporativo</label>
+            <input id="email" type="email" required placeholder="voce@empresa.com">
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="empresa">Empresa</label>
+            <input id="empresa" type="text" required placeholder="Nome da empresa">
+          </div>
+          <div class="field">
+            <label for="colab">Nº de colaboradores</label>
+            <select id="colab" required>
+              <option value="" disabled selected>Selecione</option>
+              <option>1 - 19 colaboradores</option>
+              <option>20 - 50 colaboradores</option>
+              <option>51 - 150 colaboradores</option>
+              <option>151 - 1000 colaboradores</option>
+              <option>+1000 colaboradores</option>
+            </select>
+          </div>
+        </div>
+        <p class="consent">Ao enviar, concordo em receber comunicações da Eva e com a <a href="#">Política de Privacidade</a>. Posso alterar minhas permissões quando quiser.</p>
+        <button type="submit" class="btn btn-primary btn-wide">Quero falar com a Eva</button>
+      </form>
+    </div>
+
+    <div class="thanks" id="thanks" style="display:none">
+      <img class="ivo" alt="Ivo, mascote da Eva" src="data:image/png;base64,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" onerror="this.style.display='none'">
+      <h3>Tudo certo!</h3>
+      <p>Recebemos seus dados. Um especialista da Eva vai falar com você em breve.</p>
+    </div>
+
+    <div class="restart">
+      <button class="btn btn-ghost" onclick="restart()">Refazer o diagnóstico</button>
+    </div>
+  </section>
+
+  <div class="footnote">Fontes dos dados citados, IBGE, Ministério do Trabalho e Emprego, INSS, Gallup, Serasa Experian, Metadados e Pipo Saúde. Material de apoio da Eva Benefícios.</div>
+</div>
+
+<script>
+const QUESTIONS = [
+  { eixo:"Saúde mental e NR-1", emoji:"🧠", key:"saude_mental",
+    title:"Como está o cuidado com saúde mental e a gestão de riscos psicossociais (NR-1) no seu RH?",
+    opts:[
+      {t:"Temos programa preventivo contínuo e já mapeamos os riscos no PGR", p:3},
+      {t:"Estamos montando agora, com apoio psicológico chegando", p:2},
+      {t:"Oferecemos apoio pontual, sem rotina estruturada", p:1},
+      {t:"Ainda não temos nada estruturado", p:0}
+    ]},
+  { eixo:"Saúde financeira do time", emoji:"💸", key:"saude_financeira",
+    title:"Seu time tem apoio para manter o poder de compra no fim do mês?",
+    opts:[
+      {t:"Oferecemos VA e VR fortes e ações de educação financeira", p:3},
+      {t:"Temos VA e VR, sem apoio financeiro além disso", p:2},
+      {t:"O benefício de alimentação é básico e some rápido no mês", p:1},
+      {t:"Não oferecemos apoio financeiro ao time", p:0}
+    ]},
+  { eixo:"Flexibilidade de benefícios", emoji:"🎛️", key:"flexibilidade",
+    title:"O colaborador pode escolher e ajustar os próprios benefícios?",
+    opts:[
+      {t:"Sim, o pacote é flexível e a pessoa monta o próprio", p:3},
+      {t:"Temos alguma escolha, mas bem limitada", p:2},
+      {t:"O pacote é fixo e igual para todo mundo", p:1},
+      {t:"Benefícios ainda são poucos e sem flexibilidade", p:0}
+    ]},
+  { eixo:"Jornada e escala 6x1", emoji:"⏱️", key:"jornada_6x1",
+    title:"Sua operação está pronta para a transição de 44h para 42h e 40h (EC 141/2026)?",
+    opts:[
+      {t:"Já ajustamos escalas, folha e controle de jornada para o novo calendário", p:3},
+      {t:"Estamos planejando a mudança, ainda sem fechar", p:2},
+      {t:"Sabemos da mudança, mas não começamos a agir", p:1},
+      {t:"Ainda operamos 6x1 e não nos preparamos", p:0}
+    ]},
+  { eixo:"Retenção de talentos", emoji:"🧲", key:"retencao",
+    title:"Como você segura talentos num mercado de turnover alto?",
+    opts:[
+      {t:"Temos plano de carreira e reconhecimento rodando", p:3},
+      {t:"Fazemos ações pontuais de reconhecimento", p:2},
+      {t:"Dependemos quase só do salário para reter", p:1},
+      {t:"Não temos estratégia de retenção definida", p:0}
+    ]},
+  { eixo:"Assiduidade e metas", emoji:"🏆", key:"assiduidade",
+    title:"Você premia assiduidade, metas ou resultados do time de forma organizada?",
+    opts:[
+      {t:"Temos política de premiação clara e recorrente", p:3},
+      {t:"Fazemos premiações pontuais, sem regra definida", p:2},
+      {t:"Pensamos no assunto, mas nada no papel", p:1},
+      {t:"Não premiamos assiduidade nem metas", p:0}
+    ]},
+  { eixo:"Tecnologia e IA no RH", emoji:"🤖", key:"ia_rh",
+    title:"O RH usa inteligência artificial e tecnologia com governança?",
+    opts:[
+      {t:"Usamos IA no RH e temos regras claras de uso", p:3},
+      {t:"Usamos algumas ferramentas, sem política definida", p:2},
+      {t:"Estamos começando a testar", p:1},
+      {t:"Ainda não usamos tecnologia nova no RH", p:0}
+    ]},
+  { eixo:"Comunicação com o time", emoji:"📣", key:"comunicacao",
+    title:"A comunicação entre empresa e colaborador flui bem?",
+    opts:[
+      {t:"Temos canais organizados e o time se sente informado", p:3},
+      {t:"A comunicação funciona, mas é desorganizada", p:2},
+      {t:"Chega pouca informação ao time", p:1},
+      {t:"A comunicação interna é um problema sério", p:0}
+    ]}
+];
+
+const RECS = {
+  saude_mental:{ ico:"🧠", prod:"Eva Cuidar",
+    txt:"Com o Eva Cuidar, o time tem telemedicina 24h, academias, nutrição e apoio psicológico num só lugar, o que ajuda a atender a NR-1 e a reduzir afastamentos por saúde mental.",
+    stat:"546.254 afastamentos por transtornos mentais no INSS em 2025, alta de 15,66%." },
+  saude_financeira:{ ico:"💸", prod:"VA, VR e Clube da Eva",
+    txt:"VA e VR fortes, somados ao Clube da Eva com descontos e cashback em mais de 25 mil estabelecimentos, ampliam o poder de compra do time sem inflar encargos da folha.",
+    stat:"81,6% das famílias brasileiras estavam endividadas em outubro de 2026." },
+  flexibilidade:{ ico:"🎛️", prod:"Eva Multibenefícios",
+    txt:"O Eva Multibenefícios reúne várias categorias num só lugar, com autonomia para a pessoa usar o que faz sentido e gestão simples para o RH.",
+    stat:"86% dos colaboradores querem montar o próprio pacote, mas só 45,5% das empresas oferecem flexibilidade." },
+  jornada_6x1:{ ico:"⏱️", prod:"Eva Ponto e gestão unificada",
+    txt:"A Eva está preparando o Eva Ponto para unificar registro de jornada e escalas, o apoio que o DP precisa na transição das 42h e 40h sem passivo trabalhista.",
+    stat:"Cerca de 14,8 milhões de celetistas ainda atuam na escala 6x1." },
+  retencao:{ ico:"🧲", prod:"Eva Premiação",
+    txt:"A Eva Premiação transforma reconhecimento em retenção, com campanhas de metas e recompensas fáceis de administrar pelo RH.",
+    stat:"O turnover formal gira em torno de 51,3%, com 9,1 milhões de pedidos de demissão em 12 meses." },
+  assiduidade:{ ico:"🏆", prod:"Saldo Eva Premiação",
+    txt:"Monte um programa que premia quem bate presença e metas usando o Saldo Eva Premiação, sem incidir encargos sobre a folha (Art. 457 da CLT).",
+    stat:"Recompensa total bem percebida aumenta intenção de permanência e desempenho em 17% (Gartner)." },
+  ia_rh:{ ico:"🤖", prod:"Governança e Eva Conecta",
+    txt:"Vale definir uma política de uso de IA no RH e medir o impacto. A Eva Conecta dá fluidez para comunicar essas mudanças ao time.",
+    stat:"9 em 10 áreas de RH já usam IA, mas 52% não medem o impacto." },
+  comunicacao:{ ico:"📣", prod:"Eva Conecta e Mural EvaCard",
+    txt:"O Eva Conecta e o Mural EvaCard aproximam empresa e colaborador, deixando recados e informações fluindo num canal só.",
+    stat:"Clima e comunicação interna aparecem como prioridade para 30,4% dos profissionais em 2027." }
+};
+
+let idx = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelector('.app').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function start(){ idx=0; answers=new Array(QUESTIONS.length).fill(null); show('screen-quiz'); render(); }
+function render(){
+  const q = QUESTIONS[idx];
+  document.getElementById('stepCount').textContent = `Pergunta ${idx+1} de ${QUESTIONS.length}`;
+  document.getElementById('eixoLabel').textContent = q.eixo;
+  document.getElementById('barFill').style.width = `${(idx)/QUESTIONS.length*100}%`;
+  document.getElementById('qEmoji').textContent = q.emoji;
+  document.getElementById('qTitle').textContent = q.title;
+  const box = document.getElementById('options');
+  box.innerHTML = '';
+  q.opts.forEach((o,i)=>{
+    const b = document.createElement('button');
+    b.className = 'opt' + (answers[idx]===i ? ' sel':'');
+    b.innerHTML = `<span class="dot"></span><span>${o.t}</span>`;
+    b.onclick = ()=>pick(i);
+    box.appendChild(b);
+  });
+  document.getElementById('btnBack').disabled = (idx===0);
+}
+function pick(i){
+  answers[idx]=i;
+  render();
+  setTimeout(()=>{
+    if(idx < QUESTIONS.length-1){ idx++; render(); }
+    else{ finish(); }
+  }, 260);
+}
+function back(){ if(idx>0){ idx--; render(); } }
+
+function finish(){
+  let total=0, max=0;
+  const low=[];
+  QUESTIONS.forEach((q,i)=>{
+    const pts = q.opts[answers[i]].p;
+    total+=pts; max+=3;
+    if(pts<=1) low.push({key:q.key, pts});
+  });
+  const pct = Math.round(total/max*100);
+  show('screen-result');
+  document.getElementById('barFill').style.width = '100%';
+
+  // termômetro + número animado
+  setTimeout(()=>{ document.getElementById('thermoFill').style.height = pct+'%'; }, 120);
+  animateNum(pct);
+
+  // faixa
+  let band, desc;
+  if(pct<=40){ band='RH em alerta'; desc='Seu RH entra em 2027 com pontos sensíveis em aberto. Dá para virar o jogo com poucos movimentos certeiros.'; }
+  else if(pct<=70){ band='RH em evolução'; desc='Seu RH já tem boas bases, mas ainda há frentes importantes para fechar antes do próximo ano.'; }
+  else{ band='RH preparado'; desc='Seu RH chega forte em 2027. Falta pouco para deixar tudo redondo e sair na frente.'; }
+  document.getElementById('bandLabel').textContent = band;
+  document.getElementById('bandDesc').textContent = desc;
+
+  // recomendações, piores primeiro, até 4
+  low.sort((a,b)=>a.pts-b.pts);
+  const list = document.getElementById('recList');
+  list.innerHTML='';
+  if(low.length===0){
+    list.innerHTML = '<div class="all-good">Mandou bem. Nenhuma frente ficou em alerta. Mesmo assim, a Eva ajuda a manter esse nível com um ecossistema completo de benefícios, bem-estar e gestão.</div>';
+  } else {
+    low.slice(0,4).forEach(item=>{
+      const r = RECS[item.key];
+      const card = document.createElement('div');
+      card.className='rec-card';
+      card.innerHTML = `<div class="rec-ico">${r.ico}</div>
+        <div class="rec-body">
+          <h4>${r.prod}</h4>
+          <p>${r.txt}</p>
+          <span class="rec-stat">${r.stat}</span>
+        </div>`;
+      list.appendChild(card);
+    });
+  }
+  // reset form
+  document.getElementById('formBox').style.display='block';
+  document.getElementById('thanks').style.display='none';
+}
+
+function animateNum(target){
+  const el=document.getElementById('scoreNum');
+  let cur=0;
+  const step=Math.max(1,Math.round(target/40));
+  const t=setInterval(()=>{
+    cur+=step;
+    if(cur>=target){cur=target;clearInterval(t);}
+    el.textContent=cur;
+  },22);
+}
+
+function submitLead(e){
+  e.preventDefault();
+  // PROTÓTIPO, sem back-end. O dev conecta este envio ao RD Station / formulário embutido.
+  document.getElementById('formBox').style.display='none';
+  const th=document.getElementById('thanks');
+  th.style.display='block';
+  th.scrollIntoView({behavior:'smooth', block:'center'});
+}
+function restart(){ start(); }
+</script>
+</body>
+</html>
