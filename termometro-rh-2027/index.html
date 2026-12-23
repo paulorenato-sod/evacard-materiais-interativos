@@ -164,6 +164,17 @@
   .form-box{background:var(--eva-creme);border-radius:24px;padding:26px 22px;margin-top:28px;border:1px solid #f1e9f2}
   .form-box h3{font-size:20px;font-weight:800;color:var(--eva-roxo);text-align:center}
   .form-box .lead{font-size:14px;color:var(--eva-cinza);text-align:center;margin:8px auto 20px;max-width:430px}
+  /* Formulário RD Station com visual Eva */
+  #eva-rd-form .bricks-form__field,#eva-rd-form .bricks--component{margin-bottom:14px !important}
+  #eva-rd-form .bricks--label,#eva-rd-form label{display:block !important;font-size:13px !important;font-weight:600 !important;color:#4E1651 !important;margin-bottom:6px !important;font-family:'Poppins',sans-serif !important}
+  #eva-rd-form .bricks--label abbr,#eva-rd-form label abbr{color:#FA688C !important;text-decoration:none}
+  #eva-rd-form .bricks-form__input,#eva-rd-form input[type="text"],#eva-rd-form input[type="email"],#eva-rd-form input[type="tel"],#eva-rd-form input[type="number"],#eva-rd-form select,#eva-rd-form textarea{width:100% !important;font-family:'Poppins',sans-serif !important;font-size:15px !important;color:#25083E !important;padding:13px 15px !important;border:2px solid #ece2ed !important;border-radius:14px !important;background:#fff !important;outline:none !important;box-shadow:none !important;transition:border-color .16s ease !important}
+  #eva-rd-form .bricks-form__input:focus,#eva-rd-form input:focus,#eva-rd-form select:focus,#eva-rd-form textarea:focus{border-color:#FA688C !important}
+  #eva-rd-form input[type="checkbox"],#eva-rd-form input[type="radio"]{width:auto !important;accent-color:#FA688C;margin-right:8px;transform:scale(1.1)}
+  #eva-rd-form .bricks-form__field--terms label,#eva-rd-form .bricks-form__field--checkbox label{display:inline !important;font-weight:500 !important;color:#5a5560 !important;font-size:13px !important}
+  #eva-rd-form .bricks-form__submit,#eva-rd-form button[type="submit"],#eva-rd-form input[type="submit"],#eva-rd-form .rd-button{width:100% !important;cursor:pointer !important;border:none !important;font-family:'Poppins',sans-serif !important;font-weight:700 !important;font-size:16px !important;text-transform:uppercase !important;letter-spacing:.4px !important;color:#fff !important;padding:16px 28px !important;border-radius:9999px !important;background:linear-gradient(135deg,#FA688C,#A22A6E) !important;box-shadow:0 10px 24px rgba(250,104,140,.4) !important;transition:transform .15s ease !important;margin-top:8px !important}
+  #eva-rd-form .bricks-form__submit:hover,#eva-rd-form button[type="submit"]:hover{transform:translateY(-2px) !important}
+  #eva-rd-form .bricks-form__error,#eva-rd-form .error{color:#A22A6E !important;font-size:12.5px !important}
   .field{margin-bottom:12px}
   .field label{display:block;font-size:13px;font-weight:600;color:var(--eva-roxo);margin-bottom:6px}
   .field input,.field select{
@@ -260,41 +271,10 @@
     <div class="form-box" id="formBox">
       <h3>Quer um plano sob medida?</h3>
       <p class="lead">Receba uma proposta da Eva para fechar esses pontos antes de 2027 e cuidar do seu time sem inflar a folha.</p>
-      <form id="leadForm" onsubmit="submitLead(event)">
-        <div class="field">
-          <label for="nome">Nome completo</label>
-          <input id="nome" type="text" required placeholder="Seu nome">
-        </div>
-        <div class="row2">
-          <div class="field">
-            <label for="fone">Telefone (WhatsApp)</label>
-            <input id="fone" type="tel" required placeholder="(00) 00000-0000">
-          </div>
-          <div class="field">
-            <label for="email">E-mail corporativo</label>
-            <input id="email" type="email" required placeholder="voce@empresa.com">
-          </div>
-        </div>
-        <div class="row2">
-          <div class="field">
-            <label for="empresa">Empresa</label>
-            <input id="empresa" type="text" required placeholder="Nome da empresa">
-          </div>
-          <div class="field">
-            <label for="colab">Nº de colaboradores</label>
-            <select id="colab" required>
-              <option value="" disabled selected>Selecione</option>
-              <option>1 - 19 colaboradores</option>
-              <option>20 - 50 colaboradores</option>
-              <option>51 - 150 colaboradores</option>
-              <option>151 - 1000 colaboradores</option>
-              <option>+1000 colaboradores</option>
-            </select>
-          </div>
-        </div>
-        <p class="consent">Ao enviar, concordo em receber comunicações da Eva e com a <a href="#">Política de Privacidade</a>. Posso alterar minhas permissões quando quiser.</p>
-        <button type="submit" class="btn btn-primary btn-wide">Quero falar com a Eva</button>
-      </form>
+      <!-- Formulário RD Station. Os campos Termômetro Nota, Faixa e Respostas são escondidos e preenchidos por código. -->
+      <div id="eva-rd-form">
+        <div role="main" id="formulario-conteudo-material-para-rh-2027-b15152e9a9dec3fea358"></div>
+      </div>
     </div>
 
     <div class="thanks" id="thanks" style="display:none">
@@ -487,9 +467,14 @@ function finish(){
       list.appendChild(card);
     });
   }
-  // reset form
+  // monta o resultado e preenche os campos ocultos do RD
+  const respostas = QUESTIONS.map((q,i)=>`${q.eixo} = ${q.opts[answers[i]].t}`).join(' | ');
+  evaResult = { nota:String(pct), faixa:band, respostas:respostas };
+  applyRd();
+
+  // reset
   document.getElementById('formBox').style.display='block';
-  document.getElementById('thanks').style.display='none';
+  const th=document.getElementById('thanks'); if(th) th.style.display='none';
 }
 
 function animateNum(target){
@@ -503,15 +488,64 @@ function animateNum(target){
   },22);
 }
 
-function submitLead(e){
-  e.preventDefault();
-  // PROTÓTIPO, sem back-end. O dev conecta este envio ao RD Station / formulário embutido.
-  document.getElementById('formBox').style.display='none';
-  const th=document.getElementById('thanks');
-  th.style.display='block';
-  th.scrollIntoView({behavior:'smooth', block:'center'});
+// ===== Integração com o formulário RD Station =====
+// Casa os campos pelo nome que aparece na etiqueta, esconde e preenche com o resultado.
+const RD_FIELDS = { nota:'termometro nota', faixa:'termometro faixa', respostas:'termometro respostas' };
+let evaResult = null;
+
+function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim(); }
+
+function findRdField(labelText){
+  const root = document.getElementById('eva-rd-form');
+  if(!root) return null;
+  const want = norm(labelText);
+  for(const lb of root.querySelectorAll('label')){
+    if(norm(lb.textContent).includes(want)){
+      const field = lb.closest('.bricks-form__field') || lb.closest('.bricks--component') || lb.parentElement;
+      const input = field ? field.querySelector('input,textarea,select') : null;
+      return { field, input };
+    }
+  }
+  return null;
 }
+
+function applyRd(){
+  let allFound = true;
+  for(const key in RD_FIELDS){
+    const hit = findRdField(RD_FIELDS[key]);
+    if(hit && hit.field){
+      hit.field.style.display = 'none';
+      if(evaResult && hit.input){
+        const val = evaResult[key];
+        if(hit.input.value !== val){
+          hit.input.value = val;
+          hit.input.dispatchEvent(new Event('input',{bubbles:true}));
+          hit.input.dispatchEvent(new Event('change',{bubbles:true}));
+        }
+      }
+    } else { allFound = false; }
+  }
+  return allFound;
+}
+
+// o RD renderiza o formulário de forma assíncrona, então tenta por alguns segundos
+let rdTries = 0;
+const rdTimer = setInterval(()=>{
+  rdTries++;
+  const ok = applyRd();
+  if((ok && evaResult) || rdTries > 40) clearInterval(rdTimer);
+}, 500);
+
+// reforço, reaplica os valores no momento do envio
+const rdRoot = document.getElementById('eva-rd-form');
+if(rdRoot){ rdRoot.addEventListener('submit', ()=>applyRd(), true); }
 function restart(){ start(); }
+</script>
+
+<!-- Formulário RD Station -->
+<script type="text/javascript" src="https://d335luupugsy2.cloudfront.net/js/rdstation-forms/stable/rdstation-forms.min.js"></script>
+<script type="text/javascript">
+  new RDStationForms('formulario-conteudo-material-para-rh-2027-b15152e9a9dec3fea358', 'UA-201424061-1').createForm();
 </script>
 </body>
 </html>
